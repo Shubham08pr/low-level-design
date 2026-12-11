@@ -26,7 +26,6 @@ Initially, we might create objects using conditional statements.
 
 ```python
 class NotificationService:
-
     def send_notification(self, notification_type, message):
 
         if notification_type == "email":

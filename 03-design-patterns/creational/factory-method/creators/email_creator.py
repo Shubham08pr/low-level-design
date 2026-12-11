@@ -1,5 +1,6 @@
-from creators.notification_creator import NotificationCreator
 from products.email_notification import EmailNotification
+
+from creators.notification_creator import NotificationCreator
 
 
 class EmailNotificationCreator(NotificationCreator):
