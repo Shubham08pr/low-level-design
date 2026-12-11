@@ -72,11 +72,12 @@ Different concrete creators override the factory method to decide which notifica
 
 ## 4. UML Class Diagram
 
+```mermaid
 classDiagram
-class Notification {
-<<abstract>>
-+send(message: str) void
-}
+    class Notification {
+        <<abstract>>
+        +send(message: str) void
+    }
 
     class EmailNotification {
         +send(message: str) void
@@ -120,16 +121,22 @@ class Notification {
     SMSNotificationCreator ..> SMSNotification : creates
     WhatsAppNotificationCreator ..> WhatsAppNotification : creates
 
-    NotificationCreator ..> Notification : factory method returns
+    NotificationCreator ..> Notification : returns
+```
 
-### Relationship
+### Relationships
 
-- Concrete Products inherit from Notification.
-- Concrete Creators inherit from NotificationCreator.
+- Concrete Products inherit from `Notification`.
+- Concrete Creators inherit from `NotificationCreator`.
 - Each Concrete Creator instantiates its corresponding Concrete Product.
-- The Creator's business logic uses the abstract Product interface.
+- `create_notification()` is the Factory Method.
+- `notify()` contains common business logic and uses the abstract Product interface.
 
----
+**Notation:**
+
+- `<|--` represents inheritance.
+- `..>` represents dependency.
+- `<<abstract>>` identifies an abstract class.
 
 ## 5. Factory Method Workflow
 
