@@ -72,11 +72,11 @@ Different concrete creators override the factory method to decide which notifica
 
 ## 4. UML Class Diagram
 
-```classDiagram
-    class Notification {
-        <<abstract>>
-        +send(message: str) void
-    }
+classDiagram
+class Notification {
+<<abstract>>
++send(message: str) void
+}
 
     class EmailNotification {
         +send(message: str) void
@@ -121,7 +121,6 @@ Different concrete creators override the factory method to decide which notifica
     WhatsAppNotificationCreator ..> WhatsAppNotification : creates
 
     NotificationCreator ..> Notification : factory method returns
-```
 
 ### Relationship
 
