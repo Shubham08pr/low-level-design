@@ -72,27 +72,55 @@ Different concrete creators override the factory method to decide which notifica
 
 ## 4. UML Class Diagram
 
-```text
-              Notification (ABC)
-                     |
-          +----------+----------+
-          |          |          |
-          v          v          v
-       Email       SMS       WhatsApp
-    Notification Notification Notification
+```classDiagram
+    class Notification {
+        <<abstract>>
+        +send(message: str) void
+    }
 
+    class EmailNotification {
+        +send(message: str) void
+    }
 
-         NotificationCreator (ABC)
-                     |
-            create_notification()
-                     |
-              notify(message)
-                     |
-          +----------+----------+
-          |          |          |
-          v          v          v
-      Email       SMS       WhatsApp
-      Creator    Creator     Creator
+    class SMSNotification {
+        +send(message: str) void
+    }
+
+    class WhatsAppNotification {
+        +send(message: str) void
+    }
+
+    class NotificationCreator {
+        <<abstract>>
+        +create_notification() Notification
+        +notify(message: str) void
+    }
+
+    class EmailNotificationCreator {
+        +create_notification() EmailNotification
+    }
+
+    class SMSNotificationCreator {
+        +create_notification() SMSNotification
+    }
+
+    class WhatsAppNotificationCreator {
+        +create_notification() WhatsAppNotification
+    }
+
+    Notification <|-- EmailNotification
+    Notification <|-- SMSNotification
+    Notification <|-- WhatsAppNotification
+
+    NotificationCreator <|-- EmailNotificationCreator
+    NotificationCreator <|-- SMSNotificationCreator
+    NotificationCreator <|-- WhatsAppNotificationCreator
+
+    EmailNotificationCreator ..> EmailNotification : creates
+    SMSNotificationCreator ..> SMSNotification : creates
+    WhatsAppNotificationCreator ..> WhatsAppNotification : creates
+
+    NotificationCreator ..> Notification : factory method returns
 ```
 
 ### Relationship
