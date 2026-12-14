@@ -1,6 +1,6 @@
 from factories.gui_factory import GUIFactory
-from factories.windows_factory import WindowsFactory
 from factories.mac_factory import MacFactory
+from factories.windows_factory import WindowsFactory
 
 
 def render_ui(factory: GUIFactory):

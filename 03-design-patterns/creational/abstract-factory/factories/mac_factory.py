@@ -1,9 +1,9 @@
-from factories.gui_factory import GUIFactory
-
 from products.button import Button
 from products.checkbox import Checkbox
 from products.mac_button import MacButton
 from products.mac_checkbox import MacCheckbox
+
+from factories.gui_factory import GUIFactory
 
 
 class MacFactory(GUIFactory):

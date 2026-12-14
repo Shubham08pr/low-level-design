@@ -1,9 +1,9 @@
-from factories.gui_factory import GUIFactory
-
 from products.button import Button
 from products.checkbox import Checkbox
 from products.windows_button import WindowsButton
 from products.windows_checkbox import WindowsCheckbox
+
+from factories.gui_factory import GUIFactory
 
 
 class WindowsFactory(GUIFactory):
